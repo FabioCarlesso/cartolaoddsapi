@@ -107,7 +107,7 @@ Orientação de repositório — o que existe na raiz e onde cada coisa mora:
 
 ```
 cartolaoddsapi/
-├── Dockerfile               # Multi-stage: build (JDK 21) + runtime (JRE 21 Alpine)
+├── Dockerfile               # Multi-stage: build (JDK 21) + runtime (JRE 21 Jammy)
 ├── docker-compose.yml       # app + postgres:16, healthcheck, resource limits
 ├── .env.example             # Template de variáveis de ambiente
 ├── .dockerignore            # Exclui target/, testes, docs do contexto Docker
