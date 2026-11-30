@@ -1,7 +1,7 @@
 # ══════════════════════════════════════════════════════════════════════
 # Stage 1 — Build
 # ══════════════════════════════════════════════════════════════════════
-FROM eclipse-temurin:21-jdk-jammy AS build
+FROM eclipse-temurin:21.0.13.1_2-jdk-jammy AS build
 
 WORKDIR /workspace
 
@@ -16,7 +16,7 @@ RUN ./mvnw clean package -DskipTests 2>/dev/null || \
 # ══════════════════════════════════════════════════════════════════════
 # Stage 2 — Runtime
 # ══════════════════════════════════════════════════════════════════════
-FROM eclipse-temurin:21-jre-jammy AS runtime
+FROM eclipse-temurin:21.0.13.1_2-jre-jammy AS runtime
 
 LABEL org.opencontainers.image.title="cartola-odds" \
       org.opencontainers.image.description="API REST de montagem automatica de time do Cartola FC baseada em odds" \

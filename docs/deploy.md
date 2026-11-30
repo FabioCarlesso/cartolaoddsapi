@@ -12,7 +12,7 @@
 
 | Arquivo | Descrição |
 |---|---|
-| `Dockerfile` | Build multi-stage: stage `build` (JDK 21 Alpine) + stage `runtime` (JRE 21 Alpine) |
+| `Dockerfile` | Build multi-stage: stage `build` (`eclipse-temurin:21.0.13.1_2-jdk-jammy`) + stage `runtime` (`eclipse-temurin:21.0.13.1_2-jre-jammy`) |
 | `docker-compose.yml` | Orquestração com variáveis de ambiente, healthcheck e resource limits |
 | `.env.example` | Template de variáveis — copiar para `.env` antes de usar |
 | `.dockerignore` | Exclui `target/`, `src/test/`, `docs/` e arquivos de IDE do contexto |
@@ -21,11 +21,11 @@
 ### Dockerfile — Multi-stage Build
 
 ```
-Stage 1 — build (eclipse-temurin:21-jdk-alpine)
+Stage 1 — build (eclipse-temurin:21.0.13.1_2-jdk-jammy)
   └── mvn clean package -DskipTests
         └── gera target/cartola-odds-1.0.0.jar
 
-Stage 2 — runtime (eclipse-temurin:21-jre-alpine)
+Stage 2 — runtime (eclipse-temurin:21.0.13.1_2-jre-jammy)
   └── COPY --from=build .../app.jar
   └── USER cartola (não-root)
   └── EXPOSE 8080
@@ -33,7 +33,7 @@ Stage 2 — runtime (eclipse-temurin:21-jre-alpine)
 ```
 
 **Decisões de design:**
-- **Alpine** — imagem base mínima (~60 MB vs ~300 MB do Debian)
+- **Ubuntu Jammy com versão exata do JDK** — a tag fixa (`21.0.13.1_2`) torna o build reprodutível e garante a correção da CVE-2026-114938 ("Java4Shell"), ausente até a 21.0.13+9. Atualizar o JDK é trocar a tag nos dois estágios de propósito, nunca herdar uma tag flutuante `21-*`
 - **JRE no runtime** — não carrega o compilador na imagem final
 - **Usuário não-root** — boa prática de segurança para containers em produção
 - **`-XX:+UseContainerSupport`** — JVM respeita os limites de CPU/memória do container
